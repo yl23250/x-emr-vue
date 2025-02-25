@@ -30,19 +30,44 @@
             },
             //仅保存HTML文档
             saveHtml: function() {
+                
+                // 若文档未修改，则无需保存
+                if(this.editor.edited == false){
+                    this.$message.error('文档未修改，无需保存');
+                    return;
+                }
+
+                // 若文档校验不通过，则无法保存
+                if(this.editor.validate() == false){
+                    this.$message.error('请查看文档是否有未填项或不合规内容');
+                    return;
+                }
+
                 let data = {'doc': this.editor.getHtml()}
                 axios.post(this.serverUrl, data).then(res=>{
-                    console.log('res=>',res)
+                    this.$message.success('保存成功')
                 })
             },
             //保存文档及机构化数据
             saveHtmlAndData: function() {
+                // 若文档未修改，则无需保存
+                if(this.editor.edited == false){
+                    this.$message.error('文档未修改，无需保存');
+                    return;
+                }
+
+                // 若文档校验不通过，则无法保存
+                if(this.editor.validate() == false){
+                    this.$message.error('请查看文档是否有未填项或不合规内容');
+                    return;
+                }
+
                 let data = {
                     'doc': this.editor.getHtml(),
                     'data': this.editor.getBindObject()
                 }
                 axios.post(this.serverUrl, data).then(res=>{
-                    console.log('res=>',res)
+                    this.$message.success('保存成功')
                 })
             },
         }
