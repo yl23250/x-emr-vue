@@ -5,7 +5,7 @@ import copy from 'rollup-plugin-copy'
 
 export default defineConfig({
   server:{
-    port:80
+    port:8081
   },
   plugins: [
     vue(),
